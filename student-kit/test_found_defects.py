@@ -57,3 +57,7 @@ def test_d7_independent_items():
     third = Order(3, "Ann", items)
     fourth = Order(4, "Bob", items)
     assert third.items is not fourth.items
+
+
+def test_d8_empty_average():
+    assert average_order_value([]) == 0
