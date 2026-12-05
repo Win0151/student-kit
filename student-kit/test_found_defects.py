@@ -12,3 +12,10 @@ def test_d1_shipping_threshold():
         {"name": "A", "price": 500, "qty": 1}
     ])
     assert calc_total(order) == 550.0
+
+
+def test_d2_cancel_invalid_status():
+    order = Order(1, "Ann", [])
+    order.status = "shipped"
+    assert cancel_order(order) is False
+    assert order.status == "shipped"
