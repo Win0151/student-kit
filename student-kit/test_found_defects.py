@@ -44,3 +44,16 @@ def test_d6_round_total():
         {"name": "Cap", "price": 19.99, "qty": 3}
     ])
     assert calc_total(order) == 95.97
+
+
+def test_d7_independent_items():
+    first = Order(1, "Ann")
+    second = Order(2, "Bob")
+    assert first.items is not second.items
+    add_item(first, "But", 100)
+    assert second.items == []
+
+    items = []
+    third = Order(3, "Ann", items)
+    fourth = Order(4, "Bob", items)
+    assert third.items is not fourth.items
