@@ -22,21 +22,32 @@ def add_item(o, name, price, qty=1):
     o.items.append({"name": name, "price": price, "qty": qty})
 
 
-def calc_total(o):
+def _subtotal(items):
     amount = 0
-    for item in o.items:
+    for item in items:
         amount = amount + item["price"] * item["qty"]
-    # giảm giá
-    if o.coupon:
-        if o.coupon == "FIXED50":
+    return amount
+
+
+def _apply_discount(amount, coupon):
+    if coupon:
+        if coupon == "FIXED50":
             amount = max(0, amount - FIXED_DISCOUNT)
         else:
-            amount = amount - amount * RATES.get(o.coupon, 0)
-    # phí vận chuyển
+            amount = amount - amount * RATES.get(coupon, 0)
+    return amount
+
+
+def _shipping_fee(amount):
     if amount >= FREE_SHIPPING_THRESHOLD:
-        shipping = 0
-    else:
-        shipping = SHIPPING_FEE
+        return 0
+    return SHIPPING_FEE
+
+
+def calc_total(o):
+    amount = _subtotal(o.items)
+    amount = _apply_discount(amount, o.coupon)
+    shipping = _shipping_fee(amount)
     tax = amount * TAX_RATE
     return round(amount + tax + shipping, DECIMAL_PLACES)
 
