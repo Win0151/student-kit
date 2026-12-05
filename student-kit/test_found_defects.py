@@ -19,3 +19,7 @@ def test_d2_cancel_invalid_status():
     order.status = "shipped"
     assert cancel_order(order) is False
     assert order.status == "shipped"
+
+
+def test_d3_paginate_second_page():
+    assert paginate(list(range(10)), 2, 3) == [3, 4, 5]
