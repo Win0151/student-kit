@@ -30,3 +30,10 @@ def test_d4_fixed_discount():
         {"name": "A", "price": 30, "qty": 1}
     ], "FIXED50")
     assert calc_total(order) == 30.0
+
+
+def test_d5_invalid_coupon():
+    order = Order(1, "Ann", [
+        {"name": "A", "price": 100, "qty": 1}
+    ], "INVALID")
+    assert calc_total(order) == 140.0
