@@ -71,3 +71,17 @@ def test_d9_exact_customer_name():
     ]
     result = find_orders_by_customer(data, "ann")
     assert [order.id for order in result] == [1, 3]
+
+
+def test_d10_close_file(monkeypatch):
+    stream = io.StringIO('[{"id": 1, "customer": "Ann"}]')
+    monkeypatch.setattr(
+        orders, "open",
+        lambda *args, **kwargs: stream,
+        raising=False
+    )
+    result = load_orders("orders.json")
+    assert len(result) == 1
+    assert result[0].items == []
+    assert result[0].coupon is None
+    assert stream.closed
