@@ -18,22 +18,22 @@ def add_item(o, name, price, qty=1):
 
 
 def calc_total(o):
-    t = 0
-    for i in o.items:
-        t = t + i["price"] * i["qty"]
+    amount = 0
+    for item in o.items:
+        amount = amount + item["price"] * item["qty"]
     # giảm giá
     if o.coupon:
         if o.coupon == "FIXED50":
-            t = max(0, t - 50)
+            amount = max(0, amount - 50)
         else:
-            t = t - t * RATES.get(o.coupon, 0)
+            amount = amount - amount * RATES.get(o.coupon, 0)
     # phí vận chuyển
-    if t >= 500:
-        s = 0
+    if amount >= 500:
+        shipping = 0
     else:
-        s = 30
-    x = t * 0.1
-    return round(t + x + s, 2)
+        shipping = 30
+    tax = amount * 0.1
+    return round(amount + tax + shipping, 2)
 
 
 def cancel_order(o):
