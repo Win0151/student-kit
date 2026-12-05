@@ -61,3 +61,13 @@ def test_d7_independent_items():
 
 def test_d8_empty_average():
     assert average_order_value([]) == 0
+
+
+def test_d9_exact_customer_name():
+    data = [
+        Order(1, "Ann", []),
+        Order(2, "Anna", []),
+        Order(3, "ANN", [])
+    ]
+    result = find_orders_by_customer(data, "ann")
+    assert [order.id for order in result] == [1, 3]
