@@ -85,3 +85,19 @@ def test_d10_close_file(monkeypatch):
     assert result[0].items == []
     assert result[0].coupon is None
     assert stream.closed
+
+
+def test_invoice_text_characterization():
+    order = Order(1, "Ann", [
+        {"name": "Bút", "price": 100, "qty": 2}
+    ], "SAVE10")
+
+    expected = (
+        "Đơn hàng #1\n"
+        "Khách: Ann\n"
+        "Bút x2 = 200\n"
+        "Mã giảm giá: SAVE10\n"
+        "Tổng: 228.0"
+    )
+
+    assert orders.invoice_text(order) == expected
