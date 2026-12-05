@@ -37,3 +37,10 @@ def test_d5_invalid_coupon():
         {"name": "A", "price": 100, "qty": 1}
     ], "INVALID")
     assert calc_total(order) == 140.0
+
+
+def test_d6_round_total():
+    order = Order(1, "Ann", [
+        {"name": "Cap", "price": 19.99, "qty": 3}
+    ])
+    assert calc_total(order) == 95.97
