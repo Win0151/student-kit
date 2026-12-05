@@ -23,10 +23,7 @@ def add_item(o, name, price, qty=1):
 
 
 def _subtotal(items):
-    amount = 0
-    for item in items:
-        amount = amount + item["price"] * item["qty"]
-    return amount
+    return sum(item["price"] * item["qty"] for item in items)
 
 
 def _apply_discount(amount, coupon):
@@ -60,11 +57,7 @@ def cancel_order(o):
 
 
 def find_orders_by_customer(lst, name):
-    r = []
-    for x in lst:
-        if name.lower() == x.customer.lower():
-            r.append(x)
-    return r
+    return [order for order in lst if name.lower() == order.customer.lower()]
 
 
 def paginate(items, page, size):
@@ -77,18 +70,14 @@ def paginate(items, page, size):
 def average_order_value(orders):
     if not orders:
         return 0
-    total = 0
-    for o in orders:
-        total += calc_total(o)
+    total = sum(calc_total(order) for order in orders)
     return round(total / len(orders), 2)
 
 
 def total_revenue(orders):
-    s = 0
-    for o in orders:
-        if o.status != "cancelled":
-            s += calc_total(o)
-    return round(s, 2)
+    total = sum(calc_total(order) for order in orders
+                if order.status != "cancelled")
+    return round(total, 2)
 
 
 def load_orders(path):
