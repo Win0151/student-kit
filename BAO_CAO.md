@@ -2,7 +2,7 @@
 
 **Môn:** CS434 — **Ngày:** 05/12/2026  
 **Thành viên và vai trò:** Võ Nguyễn Trường Giang (Người kiểm thử); Đặng Thị Kiều Oanh (Người rà soát/ghi chép).  
-**Người lập trình:** [Xác nhận người đảm nhiệm và việc đổi vai ở giai đoạn 4].
+**Người lập trình:** Võ Nguyễn Trường Giang.
 
 ## 1. Nhật ký lỗi
 
