@@ -23,3 +23,10 @@ def test_d2_cancel_invalid_status():
 
 def test_d3_paginate_second_page():
     assert paginate(list(range(10)), 2, 3) == [3, 4, 5]
+
+
+def test_d4_fixed_discount():
+    order = Order(1, "Ann", [
+        {"name": "A", "price": 30, "qty": 1}
+    ], "FIXED50")
+    assert calc_total(order) == 30.0
